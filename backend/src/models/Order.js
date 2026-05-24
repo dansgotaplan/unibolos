@@ -8,6 +8,7 @@ const orderSchema = new mongoose.Schema({
     content: [{
         item: {type: mongoose.Schema.Types.ObjectId, ref: "Item", required: true},
         unitaryPrice: {type: Number, required: true},
+        quantity: {type: Number, required: true, default: 1},
         totalProductPrice: {type: Number, required: true}
     }],
     subTotal: {type: Number},
