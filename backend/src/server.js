@@ -1,4 +1,5 @@
 import express from "express";
+import homeRoutes from "./routes/homeRoutes.js";
 import { connectDB } from "./config/db.js";
 import dotenv from "dotenv";
 
@@ -8,6 +9,8 @@ const app = express();
 const PORT = process.env.PORT || 5001
 
 app.use(express.json());
+
+app.use("/", homeRoutes)
 
 connectDB().then(() => {
     app.listen(PORT, () => {
